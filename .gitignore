@@ -1,0 +1,12 @@
+dist/
+*.unitypackage
+.vs/
+Library/
+Temp/
+obj/
+*.meta
+*.prefab
+*.fbx
+*.FBX
+*.blend
+*.vrm
