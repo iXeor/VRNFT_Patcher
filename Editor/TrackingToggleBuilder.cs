@@ -147,11 +147,27 @@ namespace VRNFT_Patcher
         // native Face Tracking output that uses those copies.
         private static void EnableGesturePriority(AnimatorController fx, SerializedObject so, string safe, string outDir)
         {
+            ForceFaceTrackingControls(fx, so);
             var bindings = new Dictionary<string, EditorCurveBinding>(StringComparer.Ordinal);
             foreach (var layer in fx.layers)
             {
                 if (layer.name.StartsWith("VRNFT ", StringComparison.Ordinal)) continue;
                 if (layer.stateMachine != null) CollectGestureBindings(layer.stateMachine, bindings, new HashSet<Motion>(), 0);
+            }
+            // Some avatars put their hand-gesture facial expressions in the Gesture/Action
+            // playable controllers instead of FX. Collect those shape curves too, so the final
+            // priority reset (and the NativeFT_Tracking_* copy protection) covers them as well.
+            var baseLayers = so.FindProperty("baseAnimationLayers");
+            if (baseLayers != null) for (int bi = 0; bi < baseLayers.arraySize; bi++)
+            {
+                var baseLayer = baseLayers.GetArrayElementAtIndex(bi);
+                var controller = baseLayer.FindPropertyRelative("animatorController").objectReferenceValue as AnimatorController;
+                if (controller == null || controller == fx) continue;
+                foreach (var layer in controller.layers)
+                {
+                    if (layer.name.StartsWith("VRNFT ", StringComparison.Ordinal)) continue;
+                    if (layer.stateMachine != null) CollectGestureBindings(layer.stateMachine, bindings, new HashSet<Motion>(), 0);
+                }
             }
             if (bindings.Count == 0) return;
 
@@ -228,6 +244,41 @@ namespace VRNFT_Patcher
             BlockGestureTransitions(fx);
             AddTrackingPriorityLayer(fx, clip);
             Debug.Log("[VRNFT_Patcher] Expression priority for " + safe + ": reset " + curves + " gesture curves, tracking copies " + copyMap.Count);
+        }
+
+        private static void ForceFaceTrackingControls(AnimatorController fx, SerializedObject descriptorSo)
+        {
+            // VRChat's gesture/emote animations may carry VRCAnimatorTrackingControl states with
+            // trackingEyes / trackingMouth set to Animation. While such a state is active the
+            // native face-tracking stream stops updating and the face appears frozen at the last
+            // pose. Keep eyes/mouth tracking in Tracking mode in every original controller layer.
+            // Modify only the patched FX controller copy. Original base Animation Layer
+            // controllers may be shared with the unpatched avatar and must not be edited in place.
+            foreach (var layer in fx.layers)
+            {
+                if (string.IsNullOrEmpty(layer.name) || layer.name.StartsWith("VRNFT ", StringComparison.Ordinal)) continue;
+                ForceTrackingControlsIn(layer.stateMachine);
+            }
+            EditorUtility.SetDirty(fx);
+        }
+
+        private static void ForceTrackingControlsIn(AnimatorStateMachine sm)
+        {
+            if (sm == null) return;
+            foreach (var cs in sm.states)
+            {
+                if (cs.state == null || cs.state.behaviours == null) continue;
+                foreach (var b in cs.state.behaviours)
+                {
+                    if (b == null || b.GetType().FullName != "VRC.SDK3.Avatars.Components.VRCAnimatorTrackingControl") continue;
+                    var bso = new SerializedObject(b);
+                    var eyes = bso.FindProperty("trackingEyes"); if (eyes != null) eyes.intValue = 1;
+                    var mouth = bso.FindProperty("trackingMouth"); if (mouth != null) mouth.intValue = 1;
+                    bso.ApplyModifiedPropertiesWithoutUndo();
+                    EditorUtility.SetDirty(b);
+                }
+            }
+            foreach (var ch in sm.stateMachines) if (ch.stateMachine != null) ForceTrackingControlsIn(ch.stateMachine);
         }
 
         private static void CollectGestureBindings(AnimatorStateMachine sm, Dictionary<string, EditorCurveBinding> bindings, HashSet<Motion> visited, int depth)
