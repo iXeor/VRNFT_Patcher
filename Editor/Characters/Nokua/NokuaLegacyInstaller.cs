@@ -448,27 +448,19 @@ namespace VRNFT_Patcher.NokuaLegacy
             EnsureBoolParameter(controller, "Seated", false);
             var sm = AddEmptyLayer(controller, PriorityLayerName);
             var priority = sm.AddState("Face Tracking Priority", new Vector3(320, 0, 0));
-            var expressionsEnabled = sm.AddState("Expressions Enabled", new Vector3(320, 110, 0));
-            var mmdPass = sm.AddState("MMD InStation Pass", new Vector3(320, 230, 0));
             priority.writeDefaultValues = false;
-            expressionsEnabled.writeDefaultValues = false;
-            mmdPass.writeDefaultValues = false;
             priority.motion = neutralClip;
             AttachSetWeightBehaviour(controller, priority, "NokuaFT priority - neutral faces + tracking weight 1",
                 (EyeRSetName, 1f), (EyeLSetName, 1f), (MouthSetName, 1f));
-
-            // MMD environment detection: InStation && !Seated.
-            // MMD worlds take over the face; our neutral clip and weight restore must stop,
-            // so this state is a pure pass-through while all tracking switches turn themselves off.
+            var mmdPass = sm.AddState("MMD InStation Pass", new Vector3(320, 230, 0));
+            mmdPass.writeDefaultValues = false;
             AddAnyStateBoolTransition(sm, mmdPass, ("InStation", true), ("Seated", false));
-            // Not in an MMD station (InStation false, or seated normally with Seated true).
-            AddAnyStateBoolTransition(sm, priority, ("InStation", false), (FacialExpressionsDisabledParameter, true));
-            AddAnyStateBoolTransition(sm, priority, ("Seated", true), (FacialExpressionsDisabledParameter, true));
-            AddAnyStateBoolTransition(sm, expressionsEnabled, ("InStation", false), (FacialExpressionsDisabledParameter, false));
-            AddAnyStateBoolTransition(sm, expressionsEnabled, ("Seated", true), (FacialExpressionsDisabledParameter, false));
+            AddAnyStateBoolTransition(sm, priority, ("InStation", false));
+            AddAnyStateBoolTransition(sm, priority, ("Seated", true));
             sm.defaultState = priority;
+            // Always active outside MMD stations: gesture states cannot override native Face Tracking
+            // and no transition depends on the facial-expression toggle.
             EditorUtility.SetDirty(priority);
-            EditorUtility.SetDirty(expressionsEnabled);
             EditorUtility.SetDirty(mmdPass);
             EditorUtility.SetDirty(sm);
             EditorUtility.SetDirty(controller);

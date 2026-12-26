@@ -286,17 +286,13 @@ namespace VRNFT_Patcher
             EnsureBool(c, PriorityDisableParam, true); EnsureBool(c, "InStation", false); EnsureBool(c, "Seated", false);
             var sm = EmptyLayer(c, PriorityLayer);
             var priority = sm.AddState("Face Tracking Priority", new Vector3(320, 0, 0));
-            var expressionsEnabled = sm.AddState("Expressions Enabled", new Vector3(320, 110, 0));
-            var mmdPass = sm.AddState("MMD InStation Pass", new Vector3(320, 230, 0));
-            priority.writeDefaultValues = false; expressionsEnabled.writeDefaultValues = false; mmdPass.writeDefaultValues = false;
+            priority.writeDefaultValues = false;
             priority.motion = neutralClip;
-            AnyTransition(sm, priority, ("InStation", false), (PriorityDisableParam, true));
-            AnyTransition(sm, priority, ("Seated", true), (PriorityDisableParam, true));
-            AnyTransition(sm, expressionsEnabled, ("InStation", false), (PriorityDisableParam, false));
-            AnyTransition(sm, expressionsEnabled, ("Seated", true), (PriorityDisableParam, false));
-            AnyTransition(sm, mmdPass, ("InStation", true), ("Seated", false));
             sm.defaultState = priority;
-            EditorUtility.SetDirty(priority); EditorUtility.SetDirty(expressionsEnabled); EditorUtility.SetDirty(mmdPass); EditorUtility.SetDirty(sm); EditorUtility.SetDirty(c);
+            // This final layer is intentionally always active. Gesture states may still run
+            // (or be gated by the menu), but their shape curves are reset every frame, so they
+            // can never override native Face Tracking. No state transitions means no toggle-cycle bug.
+            EditorUtility.SetDirty(priority); EditorUtility.SetDirty(sm); EditorUtility.SetDirty(c);
         }
 
         private static void AttachWeights(AnimatorController c, AnimatorState st, string dbg, params (string Set, float Weight)[] entries)
