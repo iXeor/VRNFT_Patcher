@@ -212,5 +212,33 @@
     "ThroatSwallow": 0.2,
     "NeckFlexRight": 0.2,
     "NeckFlexLeft": 0.2
+  },
+  "recipes": {
+    "NasalConstrictRight": "MT_HEAD_MTH_positionSHR*0.8+MT_HEAD_MTH_positionUP*0.2",
+    "NasalConstrictLeft": "MT_HEAD_MTH_positionSHR*0.8+MT_HEAD_MTH_positionUP*0.2",
+    "CheekSquintRight": "MT_HEAD_MTH_mischievous*0.8+lowerid_right*0.2",
+    "CheekSquintLeft": "MT_HEAD_MTH_mischievous*0.8+lowerid_left*0.2",
+    "BrowPinchRight": "MT_BRW_frustrated*0.8+MT_BRW_down_R*0.2",
+    "BrowPinchLeft": "MT_BRW_frustrated*0.8+MT_BRW_down_L*0.2",
+    "BrowLowererRight": "MT_BRW_down_R*0.8+MT_BRW_frustrated*0.2",
+    "BrowLowererLeft": "MT_BRW_down_L*0.8+MT_BRW_frustrated*0.2",
+    "JawLeft": "MT_HEAD_MTH_positionEXT*0.8+MT_HEAD_MTH_aa*0.2",
+    "JawRight": "MT_HEAD_MTH_positionEXT*0.8+MT_HEAD_MTH_aa*0.2",
+    "JawForward": "MT_HEAD_MTH_angry*0.8+MT_HEAD_MTH_aa*0.2",
+    "JawBackward": "MT_HEAD_MTH_content*0.8+v_sil*0.2",
+    "JawClench": "MT_HEAD_MTH_positionSHR*0.8+v_sil*0.2",
+    "JawMandibleRaise": "MT_HEAD_MTH_positionUP*0.8+v_sil*0.2",
+    "SoftPalateClose": "MT_HEAD_MTH_ou*0.8+v_sil*0.2",
+    "ThroatSwallow": "MT_HEAD_MTH_ou*0.8+MT_HEAD_MTH_aa*0.2",
+    "NeckFlexRight": "MT_HEAD_MTH_positionUP*0.8+MT_HEAD_MTH_mischievous*0.2",
+    "NeckFlexLeft": "MT_HEAD_MTH_positionUP*0.8+MT_HEAD_MTH_mischievous*0.2",
+    "LipSuckUpperRight": "MT_HEAD_MTH_positionSHR*0.8+MT_HEAD_MTH_angry*0.2",
+    "LipSuckUpperLeft": "MT_HEAD_MTH_positionSHR*0.8+MT_HEAD_MTH_angry*0.2",
+    "LipSuckLowerRight": "MT_HEAD_MTH_content*0.8+MT_HEAD_MTH_angry*0.2",
+    "LipSuckLowerLeft": "MT_HEAD_MTH_content*0.8+MT_HEAD_MTH_angry*0.2",
+    "LipFunnelUpperRight": "MT_HEAD_MTH_ou*0.8+MT_HEAD_MTH_angry*0.2",
+    "LipFunnelUpperLeft": "MT_HEAD_MTH_ou*0.8+MT_HEAD_MTH_angry*0.2",
+    "LipFunnelLowerRight": "MT_HEAD_MTH_ou*0.8+MT_HEAD_MTH_angry*0.2",
+    "LipFunnelLowerLeft": "MT_HEAD_MTH_ou*0.8+MT_HEAD_MTH_angry*0.2"
   }
 }

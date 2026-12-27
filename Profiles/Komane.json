@@ -212,5 +212,32 @@
     "ThroatSwallow": 0.2,
     "NeckFlexRight": 0.2,
     "NeckFlexLeft": 0.2
+  },
+  "recipes": {
+    "NasalConstrictRight": "option_nose_down*0.8+option_nose_up*0.2",
+    "NasalConstrictLeft": "option_nose_down*0.8+option_nose_up*0.2",
+    "CheekSuckRight": "option_contour_thin*0.8+mouth_narrow_R*0.2",
+    "CheekSuckLeft": "option_contour_thin*0.8+mouth_narrow_L*0.2",
+    "CheekSquintRight": "eye_joy_R*0.8+eye_smile_R*0.2",
+    "CheekSquintLeft": "eye_joy_L*0.8+eye_smile_L*0.2",
+    "BrowPinchRight": "brow_anger_R*0.8+brow_down_R*0.2",
+    "BrowPinchLeft": "brow_anger_L*0.8+brow_down_L*0.2",
+    "BrowLowererRight": "brow_down_R*0.8+brow_anger_R*0.2",
+    "BrowLowererLeft": "brow_down_L*0.8+brow_anger_L*0.2",
+    "JawLeft": "mouth_wide_L*0.8+mouth_wa*0.2",
+    "JawRight": "mouth_wide_R*0.8+mouth_wa*0.2",
+    "JawForward": "option_jaw_down*0.8+mouth_wa*0.2",
+    "JawBackward": "option_jaw_up*0.8+vrc.v_sil*0.2",
+    "JawClench": "tooth_giza*0.8+vrc.v_sil*0.2",
+    "JawMandibleRaise": "option_jaw_up*0.8+vrc.v_sil*0.2",
+    "ThroatSwallow": "vrc.v_sil*0.8+mouth_wa*0.2",
+    "NeckFlexRight": "vrc.v_sil*0.8+eye_joy_R*0.2",
+    "NeckFlexLeft": "vrc.v_sil*0.8+eye_joy_L*0.2",
+    "LipSuckCornerRight": "mouth_ω*0.8+mouth_narrow_R*0.2",
+    "LipSuckCornerLeft": "mouth_ω*0.8+mouth_narrow_L*0.2",
+    "LipFunnelUpperRight": "mouth_oh*0.8+mouth_ω*0.2",
+    "LipFunnelUpperLeft": "mouth_oh*0.8+mouth_ω*0.2",
+    "LipFunnelLowerRight": "mouth_oh*0.8+mouth_ω*0.2",
+    "LipFunnelLowerLeft": "mouth_oh*0.8+mouth_ω*0.2"
   }
 }
