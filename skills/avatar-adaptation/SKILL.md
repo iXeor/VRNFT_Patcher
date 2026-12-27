@@ -61,7 +61,7 @@ Schema:
 
 - `id`, `displayName`, `match` + `mappings`; keys exactly the 102 canonical names.
 - `match` is a case-insensitive prefab/instance-name substring token; when a scene avatar is renamed, the plugin also scores Profiles by shape-vocabulary hits (>= 5).
-- Current plugin maps **one shape per key at weight 1**. Do not use arrays/combos in JSON unless you also implement a custom `IFaceTrackingShapeProfile`.
+- `mappings` maps **one shape per key**. Weighted multi-shape combinations use a separate `recipes` map: `"recipes": { "JawOpen": "shapeA*0.6+shapeB*0.4" }`; Patch generates `NativeFT_Composite_<Key>` automatically. The Profile Generator’s Combine button edits these expressions; `amplitude` scales the whole recipe.
 - For impossible anatomy (nostrils, true jaw lateral/clench, tongue twist, throat/neck etc.) choose the best harmless real shape, or leave `null` so the zero-delta NoOp is used; mark these keys low-confidence.
 - For symmetric keys prefer side-correct shapes; when only bilateral shapes exist, state that in the report.
 

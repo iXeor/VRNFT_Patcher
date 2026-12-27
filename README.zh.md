@@ -62,6 +62,7 @@ VRNFT_Patcher 是一个 Unity Editor 工具，为受支持的 VRChat 头像添�
 - 为每个键设置 0–100% 缩放（写入 `amplitude`，直接受 Patcher 支持）
 - 右侧可从 42 个参考动作中切换并实时预览
 - 可点击“导入既有 Profile JSON…”或拖入 JSON TextAsset，载入既有 `mappings` / `amplitude` / id / match / recipes；缺失形态会提示修正
+- 每行“组合”按钮可编辑 `shapeA*0.6+shapeB*0.4` 的多形态加权组合/专用形态，保存后 Patch 生成 `NativeFT_Composite_<Key>`，预览实时反映组合
 - 保存到 `Assets/39milli/VRNFT_Patcher/Profiles/<id>.json`，Patcher 下次打开即可使用
 - 预览使用临时 Preview Scene 副本，不会修改原 Avatar
 
@@ -106,7 +107,7 @@ Adapter 会根据拖入的头像自动选择，无需手动切换。拖入原始
 
 ## 已知限制
 
-- 当前 Profile 每个键只映射 1 个 Blendshape；尚不支持多形态加权组合或生成专用形态。
+- 每个键除单 Blendshape 直接映射外，可在 Profile Generator 中点击“组合”按钮填写 `shapeA*0.6+shapeB*0.4`，定义多形态加权组合或专用形态。Patch 时生成 `NativeFT_Composite_<Key>`，`amplitude` 会缩放整个组合。
 - 鼻翼、脸颊抽吸、下颌侧向/前后、舌捻转、咽喉/颈部等无独立源形态的键为低置信度近似。
 - 验证基于 Unity batch、Descriptor 的 102 键写入、实际 Blendshape 名称与顶点位移检查；VRChat 客户端全表情视觉验证仍需单独进行。
 - Nokua 的舌头跟踪键（TongueOut / Up / Down / Left / Right / Roll）已停用，不驱动任何形态；其原有大幅度吐舌预设效果不自然。

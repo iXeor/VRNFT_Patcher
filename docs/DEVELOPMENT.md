@@ -80,9 +80,15 @@ legacy/NokuaNativeFT/                旧 Nokua 専用インストーラー（ア
 ```
 
 - `mappings` のキーは `VRCAvatarDescriptor.FaceTrackingKey` の列挙名（整数 0–101）、必ず 102 個。`Max`（102）は哨兵のため除外。
-- 値は現在、Body Mesh 上に実在する **1 つ** の厳密な Blendshape 名（大文字小文字区別）、または `null`（ヒューリスティック/NoOp）。
-- 重み付き配列・合成は未対応。必要なら `IFaceTrackingShapeProfile.Choose` を独自実装。
-- 重みは全て 1。
+- `mappings` の値は Body Mesh 上に実在する **1 つ** の厳密な Blendshape 名（大文字小文字区別）または `null`（ヒューリスティック/NoOp）。
+- 複数シェイプの重み付き合成は `"recipes": { "JawOpen": "mouth_a_big_1*0.6+mouth_a_1*0.4" }` で指定。Patch が `NativeFT_Composite_<Key>` を生成し、`amplitude` は合成全体に適用されます。
+- Profile Generator では各行の「合成」ボタンから同式を編集・追加・削除でき、プレビューにも即時反映されます。
+
+## Profile Generator
+
+`39milli > VRNFT_Patcher > Profile Generator...` を開き、Avatar（Prefab または Scene オブジェクト）をドラッグします。102 キーそれぞれに Body のネイティブシェイプと 0–100% の `amplitude` を設定し、42 個の参照動作でリアルタイムプレビューできます。
+
+各行の「合成」ボタンから `shapeA*0.6+shapeB*0.4` を入力すると、重み付き多シェイプ（専用生成形状）の `recipes` を編集できます。式の検証は保存時にも行われ、不正なシェイプ名や重みは保存できません。Profile は `Assets/39milli/VRNFT_Patcher/Profiles/<id>.json` に保存され、Patcher が次回から直接読み込みます。既存 JSON のインポート（ファイル選択または TextAsset ドラッグ）、多言語 UI（中文 / 日本語 / English）にも対応します。
 
 ## 5. アバター追加・細分化手順
 
@@ -124,6 +130,6 @@ python tools/build_unitypackage.py --output dist/VRNFT_Patcher-v1.0.0.unitypacka
 
 ## 8. 既知の制限
 
-- 1 キーにつき 1 Blendshape のみ。複数形状の重み付き合成や生成形状は未対応。
+- 各キーは単一 Blendshape のほか、`recipes` による重み付き複数形状／生成形状に対応。独立した解剖形状がないキーは引き続き近似です。
 - 独立した解剖形状がないキーは近似（鼻翼、頬吸引、顎の側方/前後、舌捻転、咽喉/頸部など）。
 - 全モデル全表情の VRChat クライアント上での視覚検証は未完了。幾何データと実機確認を併用してください。

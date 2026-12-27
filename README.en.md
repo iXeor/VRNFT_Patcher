@@ -62,6 +62,7 @@ Open `39milli > VRNFT_Patcher > Profile Generator...` to author JSON Profiles:
 - Set the 0–100% scale per key (stored in `amplitude`, directly supported by the Patcher)
 - Switch between 42 reference expressions on the right for live preview
 - Click “导入既有 Profile JSON…” or drop a JSON TextAsset to load an existing profile’s `mappings` / `amplitude` / id / match / recipes; missing shapes are flagged for correction
+- Each row’s Combine button edits a weighted `shapeA*0.6+shapeB*0.4` recipe; saving makes Patch generate `NativeFT_Composite_<Key>`, reflected live in preview
 - Saving writes `Assets/39milli/VRNFT_Patcher/Profiles/<id>.json`, which the Patcher picks up directly
 - The preview uses a temporary Preview Scene clone and never modifies the original avatar
 
@@ -106,7 +107,7 @@ Main extension points: `VRNFT_Patcher.IFaceTrackingAdapter`, `ISceneFaceTracking
 
 ## Known limitations
 
-- Each key currently maps to a single Blendshape; weighted multi-shape combinations or generated custom shapes are not supported yet.
+- In addition to a direct single-Blendshape mapping, each key can use the Profile Generator’s Combine button with an expression such as `shapeA*0.6+shapeB*0.4` to define a weighted multi-shape or generated custom shape. Patch creates `NativeFT_Composite_<Key>`; `amplitude` scales the whole combination.
 - Keys without dedicated source shapes (nostrils, cheek suck, lateral/forward-back jaw, tongue twist, throat/neck, etc.) are low-confidence approximations.
 - Verification covers Unity batch, writing 102 Descriptor keys, actual Blendshape names and vertex-delta checks. Visual validation of every expression in the VRChat client is still required.
 - Nokua tongue tracking keys (TongueOut / Up / Down / Left / Right / Roll) are intentionally unmapped and drive no shapes; the original full tongue-out presets looked unnatural.

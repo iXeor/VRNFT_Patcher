@@ -62,6 +62,7 @@ VRNFT_Patcher は、対応アバターに VRChat SDK ネイティブの Face Tra
 - キーごとに 0–100% のスケールを設定（`amplitude` に保存され Patcher が直接サポート）
 - 右側で 42 個の参照エクスプレッションを切り替えてリアルタイム確認
 - 「既存 Profile JSON をインポート…」ボタンまたは JSON TextAsset のドロップで既存の `mappings` / `amplitude` / id / match / recipes を読み込み可能（欠けたシェイプは要修正として表示）
+- 各行の「合成」ボタンから `shapeA*0.6+shapeB*0.4` 形式の重み付き複数シェイプ／専用形状を編集可能。Patch で `NativeFT_Composite_<Key>` を生成し、プレビューにも反映
 - `Assets/39milli/VRNFT_Patcher/Profiles/<id>.json` に保存すると Patcher が次回から直接利用可能
 - プレビューは一時 Preview Scene のコピーを使い、元 Avatar を変更しません
 
@@ -106,7 +107,7 @@ Adapter はドロップしたアバターから自動選択されます。Nokua 
 
 ## 制限
 
-- 現在の Profile は 1 キーにつき 1 Blendshape です。複数形状の合成や専用形状の生成は未対応です。
+- 各キーは単一 Blendshape の直接マッピングに加え、Profile Generator の「合成」ボタンから `shapeA*0.6+shapeB*0.4` の重み付き複数シェイプ／専用形状を定義できます。Patch 時に `NativeFT_Composite_<Key>` が生成され、`amplitude` は合成全体に掛かります。
 - 鼻翼・頬吸引・顎の側方/前後・舌の捻転・咽喉/頸部など、モデルに独立形状がないキーは低信頼度の近似です。
 - 検証は Unity batch、Descriptor の 102 キー書き込み、実 Blendshape 名/頂点変位の確認に基づきます。VRChat 実機での全表情の見た目検証は別途必要です。
 - Nokua の舌トラッキング（TongueOut / Up / Down / Left / Right / Roll）は無効化し、どのシェイプも駆動しません。元の大きな舌出しプリセットが不自然だったためです。

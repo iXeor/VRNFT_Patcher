@@ -90,9 +90,15 @@ legacy/NokuaNativeFT/                旧 Nokua 专用安装器（仅存档，不
 ```
 
 - `mappings` 的键为 `VRCAvatarDescriptor.FaceTrackingKey` 枚举名（整数值 0–101），必须恰好 102 个；`Max`（102）是哨兵，不包含。
-- 当前版本的值是 **一个** Body Mesh 上实际存在的 Blendshape 名（区分大小写、逐字符相同），或 `null`（由启发式/NoOp 兜底）。
-- 当前不支持权重数组或组合；需要时用自定义 `IFaceTrackingShapeProfile` 扩展 `Choose`。
-- 权重统一为 1。
+- `mappings` 的值是 **一个** Body Mesh 上实际存在的 Blendshape 名（区分大小写、逐字符相同），或 `null`（由启发式/NoOp 兜底）。
+- 多形态加权组合使用 `"recipes": { "JawOpen": "mouth_a_big_1*0.6+mouth_a_1*0.4" }`。Patch 时生成专用 `NativeFT_Composite_<Key>` 形态，`amplitude` 会缩放整个组合。
+- Profile Generator 每行的“组合”按钮可编辑／添加／删除这些表达式，并实时显示在预览中。
+
+## Profile Generator
+
+菜单 `39milli > VRNFT_Patcher > Profile Generator...` 可打开配置工具：拖入 Avatar（Prefab 或场景对象）后，为 102 个 Face Tracking 键选择 Body 原生形态键，并在 0–100% 范围调整 `amplitude`。右侧 42 个参考动作可实时预览。
+
+每行的“组合”按钮可编辑 `shapeA*0.6+shapeB*0.4` 的多形态加权组合（`recipes`）。保存时会校验形态名和权重，Patch 时生成专用 `NativeFT_Composite_<Key>` 形态。Profile 保存到 `Assets/39milli/VRNFT_Patcher/Profiles/<id>.json`，Patcher 可直接读取。还支持导入既有 JSON（文件选择或 TextAsset 拖拽）以及中文／日本語／English 界面切换。
 
 ## 5. 新增/细化头像适配
 
@@ -135,6 +141,6 @@ python tools/build_unitypackage.py --output dist/VRNFT_Patcher-v1.0.0.unitypacka
 
 ## 8. 已知限制
 
-- 每键只能映射一个 Blendshape；无法用多形状组合或程序生成的组合形态。
+- 每个键除单 Blendshape 外，支持 `recipes` 形式的多形态加权组合和专用生成形态；没有独立解剖形态的键仍为近似。
 - 没有独立源解剖形态的键只能近似（鼻翼、脸颊吸附、下颌侧向/前后、舌扭转、咽喉/颈等）。
 - 尚未在 VRChat 客户端对所有模型做逐表情视觉验收；请结合几何与实机结果判断。

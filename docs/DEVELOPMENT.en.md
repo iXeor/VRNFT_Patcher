@@ -88,9 +88,15 @@ legacy/NokuaNativeFT/                archived old Nokua-only installer (not in n
 ```
 
 - Mapping keys are enum names of `VRCAvatarDescriptor.FaceTrackingKey` (integer values 0-101). There must be exactly 102; `Max` (102) is a sentinel and is excluded.
-- Each value is currently **one** exact, case-sensitive Blendshape name present on the Body Mesh, or `null` (heuristic/NoOp fallback).
-- Weighted arrays and combinations are not supported in this version; extend `Choose` with a custom `IFaceTrackingShapeProfile` when needed.
-- All weights are 1.
+- Each `mappings` value is **one** exact, case-sensitive Blendshape name present on the Body Mesh, or `null` (heuristic/NoOp fallback).
+- Weighted multi-shape combinations use `"recipes": { "JawOpen": "mouth_a_big_1*0.6+mouth_a_1*0.4" }`. The Patch generates a dedicated `NativeFT_Composite_<Key>` shape; `amplitude` scales the entire combination.
+- In the Profile Generator, the Combine button on each row edits/adds/removes these expressions and updates the live preview immediately.
+
+## Profile Generator
+
+Open `39milli > VRNFT_Patcher > Profile Generator...` and drag in an Avatar (Prefab asset or scene object). For each of the 102 Face Tracking keys, choose a native Body blend shape and set its 0–100% `amplitude`; the right panel previews 42 reference expressions live.
+
+The Combine button on each row edits a weighted `shapeA*0.6+shapeB*0.4` expression in `recipes`. Expressions are validated before saving; the Patch then generates a dedicated `NativeFT_Composite_<Key>` shape. Profiles save to `Assets/39milli/VRNFT_Patcher/Profiles/<id>.json` and are loaded directly by the Patcher. Existing JSON import (file picker or TextAsset drag) and Chinese / Japanese / English UI are also supported.
 
 ## 5. Adding or refining avatar profiles
 
@@ -132,6 +138,6 @@ python tools/build_unitypackage.py --output dist/VRNFT_Patcher-v1.0.0.unitypacka
 
 ## 8. Known limitations
 
-- One Blendshape per key; multi-shape weights or generated composite shapes are not supported yet.
+- Each key supports a single Blendshape or weighted multi-shape / generated shapes via `recipes`; keys without dedicated anatomy are still approximations.
 - Keys with no corresponding anatomy on the model are approximations (nostrils, cheek suck, lateral/forward-back jaw, tongue twist, throat/neck, etc.).
 - Visual acceptance of every expression inside the VRChat client has not been done for every model; combine geometry and in-client checks.

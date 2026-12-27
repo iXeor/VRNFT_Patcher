@@ -69,6 +69,8 @@ namespace VRNFT_Patcher
         private string matchText;
         private string iconSet;
         private string importedProfileName;
+        private int recipeRow = -1;
+        private string recipeDraft = "";
         private TextAsset importAsset;
         private Dictionary<string, string> recipes = new Dictionary<string, string>();
         private Vector2 scroll;
@@ -184,6 +186,7 @@ namespace VRNFT_Patcher
                 ? string.Join(", ", existing.Match) : avatar.name;
             iconSet = existing != null ? existing.IconSet : "";
             recipes = existing != null ? new Dictionary<string, string>(existing.Recipes) : new Dictionary<string, string>();
+            recipeRow = -1; recipeDraft = "";
             importedProfileName = existing != null ? existing.Id : "";
             directKey = -1;
             previewDirty = true;
@@ -206,6 +209,7 @@ namespace VRNFT_Patcher
                 matchText = imported.Match != null && imported.Match.Length > 0 ? string.Join(", ", imported.Match) : avatar.name;
                 iconSet = imported.IconSet ?? "";
                 recipes = new Dictionary<string, string>(imported.Recipes ?? new Dictionary<string, string>());
+                recipeRow = -1; recipeDraft = "";
                 importedProfileName = Path.GetFileName(path);
 
                 int missing = 0;
@@ -216,7 +220,7 @@ namespace VRNFT_Patcher
                     {
                         int idx = Array.IndexOf(shapes, target);
                         shapeSelection[i] = idx >= 0 ? idx + 1 : 0;
-                        if (idx < 0) missing++;
+                        if (idx < 0 && !(recipes.ContainsKey(keys[i]) && ValidateRecipe(recipes[keys[i]]) == null)) missing++;
                     }
                     else shapeSelection[i] = 0;
 
@@ -344,13 +348,28 @@ namespace VRNFT_Patcher
         {
             int keyIndex = Array.IndexOf(keys, keyName);
             if (keyIndex < 0) return;
+            string expression;
+            if (recipes != null && recipes.TryGetValue(keys[keyIndex], out expression) && ValidateRecipe(expression) == null)
+            {
+                foreach (var raw in expression.Split('+'))
+                {
+                    string term = raw.Trim(); if (term.Length == 0) continue;
+                    string[] parts = term.Split('*'); string shapeName = parts[0].Trim();
+                    float weight = 1f; if (parts.Length > 1) float.TryParse(parts[1].Trim(), NumberStyles.Float, CultureInfo.InvariantCulture, out weight);
+                    int shapeIndex = previewBody.sharedMesh.GetBlendShapeIndex(shapeName);
+                    if (shapeIndex < 0) continue;
+                    float w = previewBody.GetBlendShapeWeight(shapeIndex) + weight * scales[keyIndex] * 100f;
+                    previewBody.SetBlendShapeWeight(shapeIndex, Mathf.Min(100f, w));
+                }
+                return;
+            }
             int selection = shapeSelection[keyIndex];
             if (selection <= 0 || selection > shapes.Length) return;
-            string shapeName = shapes[selection - 1];
-            int shapeIndex = previewBody.sharedMesh.GetBlendShapeIndex(shapeName);
-            if (shapeIndex < 0) return;
-            float w = previewBody.GetBlendShapeWeight(shapeIndex) + scales[keyIndex] * 100f;
-            previewBody.SetBlendShapeWeight(shapeIndex, Mathf.Min(100f, w));
+            string directShape = shapes[selection - 1];
+            int directIndex = previewBody.sharedMesh.GetBlendShapeIndex(directShape);
+            if (directIndex < 0) return;
+            float value = previewBody.GetBlendShapeWeight(directIndex) + scales[keyIndex] * 100f;
+            previewBody.SetBlendShapeWeight(directIndex, Mathf.Min(100f, value));
         }
 
         private void RenderPreview()
@@ -428,7 +447,7 @@ namespace VRNFT_Patcher
             if (!string.IsNullOrEmpty(importedProfileName)) EditorGUILayout.LabelField(L("当前来源: ", "読み込み元: ", "Imported from: ") + importedProfileName, EditorStyles.miniLabel);
             EditorGUILayout.EndHorizontal();
             if (recipes != null && recipes.Count > 0)
-                EditorGUILayout.HelpBox(string.Format(L("该 Profile 包含 {0} 个复合 recipes，已原样保留；本窗口只编辑基础 mapping 与 amplitude，预览显示基础形态。", "この Profile には {0} 個の複合 recipe をそのまま保持しています。このウィンドウでは基本 mapping と amplitude のみ編集でき、プレビューは基本シェイプを表示します。", "This profile contains {0} composite recipes, preserved as-is; this window edits base mappings and amplitude only, and the preview shows base shapes."), recipes.Count), MessageType.Info);
+                EditorGUILayout.HelpBox(string.Format(L("当前有 {0} 个多形态组合（recipes）。点击对应行的“组合”按钮可编辑，Patch 时会生成专用 NativeFT_Composite_<Key> 形态。", "現在 {0} 個の複数シェイプ合成（recipes）があります。該当行の「合成」ボタンで編集でき、Patch 時に専用の NativeFT_Composite_<Key> シェイプを生成します。", "There are {0} multi-shape combinations (recipes). Use the Combine button on a row to edit it; the Patch generates dedicated NativeFT_Composite_<Key> shapes."), recipes.Count), MessageType.Info);
 
             EditorGUILayout.BeginHorizontal();
             EditorGUILayout.BeginVertical(GUILayout.Width(position.width - 430));
@@ -460,8 +479,15 @@ namespace VRNFT_Patcher
                 if (GroupAt.TryGetValue(i, out label))
                     EditorGUILayout.LabelField(GroupLabel(label), EditorStyles.boldLabel);
                 EditorGUILayout.BeginHorizontal();
-                EditorGUILayout.LabelField(VrntfKeyLabels.Label(keys[i]), GUILayout.Width(330));
-                int newSel = EditorGUILayout.Popup(shapeSelection[i], shapeOptions, GUILayout.Width(225));
+                EditorGUILayout.LabelField(VrntfKeyLabels.Label(keys[i]), GUILayout.Width(310));
+                bool hasRecipe = recipes != null && recipes.ContainsKey(keys[i]);
+                if (GUILayout.Button(hasRecipe ? "★" : L("组合", "合成", "Combine"), GUILayout.Width(58)))
+                {
+                    recipeRow = i;
+                    recipeDraft = hasRecipe ? recipes[keys[i]] : "";
+                    if (string.IsNullOrEmpty(recipeDraft) && shapeSelection[i] > 0) recipeDraft = shapes[shapeSelection[i] - 1] + "*1";
+                }
+                int newSel = EditorGUILayout.Popup(shapeSelection[i], shapeOptions, GUILayout.Width(205));
                 if (newSel != shapeSelection[i])
                 {
                     if ((shapeSelection[i] > 0) != (newSel > 0)) mappedCount += newSel > 0 ? 1 : -1;
@@ -496,6 +522,41 @@ namespace VRNFT_Patcher
             GUILayout.Box(previewTexture != null ? (Texture)previewTexture : Texture2D.blackTexture,
                 GUILayout.Width(PreviewSize), GUILayout.Height(PreviewSize));
             EditorGUILayout.HelpBox(L("修改形态键或缩放滑条后，预览会实时更新。预览按当前映射和当前缩放显示选中的参考动作。", "シェイプやスケールを変更するとプレビューがリアルタイムで更新されます。現在の mapping とスケールで選択中の参照動作を表示します。", "Changing a shape or scale slider updates the preview live using the current mapping and scales."), MessageType.None);
+            if (recipeRow >= 0 && recipeRow < keys.Length)
+            {
+                EditorGUILayout.Space(6);
+                EditorGUILayout.LabelField(L("多形态组合 / 专用形态", "複数シェイプ合成 / 専用シェイプ", "Multi-shape combination / generated shape"), EditorStyles.boldLabel);
+                EditorGUILayout.LabelField(VrntfKeyLabels.Label(keys[recipeRow]), EditorStyles.miniLabel);
+                recipeDraft = EditorGUILayout.TextField(recipeDraft);
+                EditorGUILayout.BeginHorizontal();
+                if (GUILayout.Button(L("应用组合", "合成を適用", "Apply combination")))
+                {
+                    string err = ValidateRecipe(recipeDraft);
+                    if (err != null) validationMessage = err;
+                    else { recipes[keys[recipeRow]] = recipeDraft.Trim(); validationMessage = null; directKey = recipeRow; NodeCount(); MarkDirty(); }
+                }
+                if (GUILayout.Button(L("清除组合", "合成を削除", "Clear combination")))
+                {
+                    if (recipes != null) recipes.Remove(keys[recipeRow]);
+                    recipeDraft = ""; validationMessage = null; NodeCount(); MarkDirty();
+                }
+                if (GUILayout.Button(L("追加当前形态", "選択シェイプを追加", "Append selected shape")))
+                {
+                    if (shapeSelection[recipeRow] > 0)
+                    {
+                        string selectedShape = shapes[shapeSelection[recipeRow] - 1];
+                        if (recipeDraft.Trim().Length > 0) recipeDraft += "+";
+                        recipeDraft += selectedShape + "*1";
+                    }
+                }
+                EditorGUILayout.EndHorizontal();
+                EditorGUILayout.HelpBox(L("语法：shapeA*0.6+shapeB*0.4。保存后 Patch 会生成专用 NativeFT_Composite_<Key> 形态。留空并清除组合可恢复单形态映射。", "書式: shapeA*0.6+shapeB*0.4。保存後の Patch で専用 NativeFT_Composite_<Key> シェイプを生成します。空文字にして合成を削除すると単一シェイプへ戻ります。", "Syntax: shapeA*0.6+shapeB*0.4. The Patch generates a dedicated NativeFT_Composite_<Key> shape. Clear the combination to return to a single-shape mapping."), MessageType.None);
+                if (!string.IsNullOrEmpty(recipeDraft))
+                {
+                    string err = ValidateRecipe(recipeDraft);
+                    if (err != null) EditorGUILayout.HelpBox(err, MessageType.Warning);
+                }
+            }
             string path = Path.Combine(ProfileDir, SanitizeId(profileId) + ".json").Replace('\\', '/');
             EditorGUILayout.LabelField(L("输出: ", "出力: ", "Output: ") + path, EditorStyles.wordWrappedMiniLabel);
             if (!string.IsNullOrEmpty(validationMessage)) EditorGUILayout.HelpBox(validationMessage, MessageType.Warning);
@@ -503,15 +564,52 @@ namespace VRNFT_Patcher
             EditorGUILayout.EndHorizontal();
         }
 
+        private bool IsKeyMapped(int i)
+        {
+            if (shapeSelection[i] > 0) return true;
+            string expression;
+            return recipes != null && recipes.TryGetValue(keys[i], out expression) && ValidateRecipe(expression) == null;
+        }
+
         private void NodeCount()
         {
-            int n = 0; for (int i = 0; i < shapeSelection.Length; i++) if (shapeSelection[i] > 0) n++;
+            int n = 0; for (int i = 0; i < shapeSelection.Length; i++) if (IsKeyMapped(i)) n++;
             mappedCount = n;
+        }
+
+        private string ValidateRecipe(string expression)
+        {
+            if (string.IsNullOrWhiteSpace(expression)) return L("组合表达式为空。", "合成式が空です。", "The combination expression is empty.");
+            var terms = expression.Split('+');
+            bool any = false;
+            foreach (var raw in terms)
+            {
+                string term = raw.Trim();
+                if (term.Length == 0) return L("组合表达式中有空项（多余的 +）。", "合成式に空の項があります（+ が余分です）。", "The combination expression has an empty term (extra +).");
+                var parts = term.Split('*');
+                if (parts.Length > 2) return L("组合表达式格式错误：每个形态只能写一次 * 权重。", "合成式の形式が不正です：各シェイプにつき * 重みは 1 回だけ記述してください。", "Invalid combination syntax: use one *weight per shape.");
+                string shape = parts[0].Trim();
+                if (Array.IndexOf(shapes, shape) < 0) return string.Format(L("组合表达式中的形态不存在：{0}", "合成式のシェイプが存在しません: {0}", "Shape in combination not found: {0}"), shape);
+                if (parts.Length == 2)
+                {
+                    float weight;
+                    if (!float.TryParse(parts[1].Trim(), NumberStyles.Float, CultureInfo.InvariantCulture, out weight) || weight <= 0f)
+                        return L("组合权重必须是大于 0 的数字。", "合成の重みは 0 より大きい数値にしてください。", "Combination weights must be numbers greater than zero.");
+                }
+                any = true;
+            }
+            return any ? null : L("组合表达式没有有效形态。", "有効なシェイプがありません。", "The combination has no valid shape.");
         }
 
         private void SaveProfile()
         {
             NodeCount();
+            if (recipes != null) foreach (var kv in recipes)
+            {
+                if (Array.IndexOf(keys, kv.Key) < 0) { validationMessage = "Unknown recipe key: " + kv.Key; return; }
+                string err = ValidateRecipe(kv.Value);
+                if (err != null) { validationMessage = kv.Key + ": " + err; return; }
+            }
             if (mappedCount != keys.Length)
             {
                 validationMessage = L("仍有 ", "未選択のキーが ", "There are still ") + (keys.Length - mappedCount) + L(" 个键未选择原生形态键；请补全后再保存。", " 個あります。すべてのキーにネイティブシェイプを選択してから保存してください。", " keys without a native shape. Select every key before saving.");
@@ -533,8 +631,8 @@ namespace VRNFT_Patcher
             sb.AppendLine("  \"mappings\": {");
             for (int i = 0; i < keys.Length; i++)
             {
-                string shapeName = shapes[shapeSelection[i] - 1];
-                sb.Append("    \"" + Escape(keys[i]) + "\": \"" + Escape(shapeName) + "\"");
+                string shapeJson = shapeSelection[i] > 0 ? "\"" + Escape(shapes[shapeSelection[i] - 1]) + "\"" : "null";
+                sb.Append("    \"" + Escape(keys[i]) + "\": " + shapeJson);
                 sb.AppendLine(i == keys.Length - 1 ? "" : ",");
             }
             sb.AppendLine("  },");
