@@ -62,7 +62,7 @@ VRNFT_Patcher は、対応アバターに VRChat SDK ネイティブの Face Tra
 - キーごとに 0–100% のスケールを設定（`amplitude` に保存され Patcher が直接サポート）
 - 右側で 42 個の参照エクスプレッションを切り替えてリアルタイム確認
 - 「既存 Profile JSON をインポート…」ボタンまたは JSON TextAsset のドロップで既存の `mappings` / `amplitude` / id / match / recipes を読み込み可能（欠けたシェイプは要修正として表示）
-- 各行の「合成」ボタンから `shapeA*0.6+shapeB*0.4` 形式の重み付き複数シェイプ／専用形状を編集可能。Patch で `NativeFT_Composite_<Key>` を生成し、プレビューにも反映
+- 各行の「合成」ボタンから複数シェイプ合成を編集可能。各シェイプ項ごとに独立したシェイプ選択と重み数値欄があり、追加・削除も可能。Patch で `NativeFT_Composite_<Key>` を生成し、プレビューにも反映
 - `Assets/39milli/VRNFT_Patcher/Profiles/<id>.json` に保存すると Patcher が次回から直接利用可能
 - プレビューは一時 Preview Scene のコピーを使い、元 Avatar を変更しません
 

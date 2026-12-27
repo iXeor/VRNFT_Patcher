@@ -82,7 +82,7 @@ legacy/NokuaNativeFT/                旧 Nokua 専用インストーラー（ア
 - `mappings` のキーは `VRCAvatarDescriptor.FaceTrackingKey` の列挙名（整数 0–101）、必ず 102 個。`Max`（102）は哨兵のため除外。
 - `mappings` の値は Body Mesh 上に実在する **1 つ** の厳密な Blendshape 名（大文字小文字区別）または `null`（ヒューリスティック/NoOp）。
 - 複数シェイプの重み付き合成は `"recipes": { "JawOpen": "mouth_a_big_1*0.6+mouth_a_1*0.4" }` で指定。Patch が `NativeFT_Composite_<Key>` を生成し、`amplitude` は合成全体に適用されます。
-- Profile Generator では各行の「合成」ボタンから同式を編集・追加・削除でき、プレビューにも即時反映されます。
+- Profile Generator では各行の「合成」ボタンから、シェイプ項ごとのシェイプ選択・重み数値欄で合成を編集でき、項の追加・削除も可能です。プレビューにも即時反映されます。
 
 ## Profile Generator
 

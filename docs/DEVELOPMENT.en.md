@@ -90,7 +90,7 @@ legacy/NokuaNativeFT/                archived old Nokua-only installer (not in n
 - Mapping keys are enum names of `VRCAvatarDescriptor.FaceTrackingKey` (integer values 0-101). There must be exactly 102; `Max` (102) is a sentinel and is excluded.
 - Each `mappings` value is **one** exact, case-sensitive Blendshape name present on the Body Mesh, or `null` (heuristic/NoOp fallback).
 - Weighted multi-shape combinations use `"recipes": { "JawOpen": "mouth_a_big_1*0.6+mouth_a_1*0.4" }`. The Patch generates a dedicated `NativeFT_Composite_<Key>` shape; `amplitude` scales the entire combination.
-- In the Profile Generator, the Combine button on each row edits/adds/removes these expressions and updates the live preview immediately.
+- In the Profile Generator, the Combine button opens each term as an independent shape popup plus weight field; terms can be added or removed and the live preview updates immediately.
 
 ## Profile Generator
 

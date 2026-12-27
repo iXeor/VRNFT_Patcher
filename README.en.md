@@ -62,7 +62,7 @@ Open `39milli > VRNFT_Patcher > Profile Generator...` to author JSON Profiles:
 - Set the 0–100% scale per key (stored in `amplitude`, directly supported by the Patcher)
 - Switch between 42 reference expressions on the right for live preview
 - Click “导入既有 Profile JSON…” or drop a JSON TextAsset to load an existing profile’s `mappings` / `amplitude` / id / match / recipes; missing shapes are flagged for correction
-- Each row’s Combine button edits a weighted `shapeA*0.6+shapeB*0.4` recipe; saving makes Patch generate `NativeFT_Composite_<Key>`, reflected live in preview
+- Each row’s Combine button edits a multi-shape recipe with independent shape popups and weight fields per term, add/remove controls; saving makes Patch generate `NativeFT_Composite_<Key>`, reflected live in preview
 - Saving writes `Assets/39milli/VRNFT_Patcher/Profiles/<id>.json`, which the Patcher picks up directly
 - The preview uses a temporary Preview Scene clone and never modifies the original avatar
 

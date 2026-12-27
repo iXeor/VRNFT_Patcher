@@ -92,7 +92,7 @@ legacy/NokuaNativeFT/                旧 Nokua 专用安装器（仅存档，不
 - `mappings` 的键为 `VRCAvatarDescriptor.FaceTrackingKey` 枚举名（整数值 0–101），必须恰好 102 个；`Max`（102）是哨兵，不包含。
 - `mappings` 的值是 **一个** Body Mesh 上实际存在的 Blendshape 名（区分大小写、逐字符相同），或 `null`（由启发式/NoOp 兜底）。
 - 多形态加权组合使用 `"recipes": { "JawOpen": "mouth_a_big_1*0.6+mouth_a_1*0.4" }`。Patch 时生成专用 `NativeFT_Composite_<Key>` 形态，`amplitude` 会缩放整个组合。
-- Profile Generator 每行的“组合”按钮可编辑／添加／删除这些表达式，并实时显示在预览中。
+- Profile Generator 每行的“组合”按钮可编辑／添加／删除形态项；每个形态项都有独立的形态键下拉框与权重数值框，并实时显示在预览中。
 
 ## Profile Generator
 
