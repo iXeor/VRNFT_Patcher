@@ -25,11 +25,12 @@ VRNFT_Patcher is a Unity Editor tool that adds VRChat SDK native Face Tracking m
 | [Yumeka](https://booth.pm/ja/items/8672657) | `Yumeka_v1.0.prefab` | 1 | 102 / 102 |
 | [Komane](https://booth.pm/ja/items/8503652) | `Komane.prefab`, `Komane_Sotai.prefab`, `Colors/Komane_2P.prefab`, `Colors/Komane_3P.prefab`, `Colors/Komane_4P.prefab` | 5 | 102 / 102 |
 | [Kirisame](https://booth.pm/ja/items/8596249) | `Kirisame.prefab`, `Kirisame_AnotherColor.prefab`, `Kirisame_Body.prefab`, `Kirisame_Body_AnotherColor.prefab` | 4 | 102 / 102 |
+| [Peko](https://studioselyn.booth.pm/items/9445433) | `Peko.prefab`, `Peko_Kisekae.prefab` | 2 | 102 / 102 |
 | [Sapphy V2](https://booth.pm/ja/items/3939858) | `SapphyParts Variant.prefab`, `SapphySotai Variant.prefab`, `OldPrefab/SapphyParts.prefab`, `OldPrefab/SapphySotai.prefab` | 4 | 102 / 102 |
 | [Repi](https://booth.pm/ja/items/9016663) | `Repi__Default.prefab`, `Repi__Default_kisekae.prefab`, `Repi_Another.prefab`, `Repi_Another_kisekae.prefab` | 4 | 102 / 102 |
 | [Nokua](https://rio3d.booth.pm/items/9121634) (legacy dedicated adapter) | `Nokua.prefab`, `Nokua_petit.prefab` | 2 | legacy: 72/102 + 15/15 visemes |
 
-The 33 generic-Profile prefabs were patched and verified for 102 keys; the 2 Nokua prefabs were verified through the old dedicated flow. Some keys have no dedicated anatomical shape on the source mesh; those are low-confidence approximations using existing shapes (see the model reports).
+The 35 generic-Profile prefabs were patched and verified for 102 keys; the 2 Nokua prefabs were verified through the old dedicated flow. Some keys have no dedicated anatomical shape on the source mesh; those are low-confidence approximations using existing shapes (see the model reports).
 
 The legacy NokuaNativeFT flow is integrated as a **dedicated Nokua adapter** under `Editor/Characters/Nokua/`. Dropping original Nokua prefabs auto-selects the dedicated adapter (no manual adapter switch) and runs the original 928-shape generated mesh, FX/menu and two-scene update pipeline instead of a generic Profile. The archive remains at [legacy/NokuaNativeFT](legacy/NokuaNativeFT/README.en.md).
 
@@ -104,6 +105,7 @@ Main extension points: `VRNFT_Patcher.IFaceTrackingAdapter`, `ISceneFaceTracking
   - [Sapphy V2](https://booth.pm/ja/items/3939858) — **仮想VoidCat** — BOOTH
   - [Repi](https://booth.pm/ja/items/9016663) — **治癒** — BOOTH
   - [Kirisame（キリサメ）](https://booth.pm/ja/items/8596249) — **Xelevia Industry** — BOOTH
+  - [Peko](https://studioselyn.booth.pm/items/9445433) — **StudioSelyn** — BOOTH
 
 ## Known limitations
 

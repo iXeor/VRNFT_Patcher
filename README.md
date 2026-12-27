@@ -25,11 +25,12 @@ VRNFT_Patcher は、対応アバターに VRChat SDK ネイティブの Face Tra
 | [Yumeka](https://booth.pm/ja/items/8672657) | `Yumeka_v1.0.prefab` | 1 | 102 / 102 |
 | [Komane](https://booth.pm/ja/items/8503652) | `Komane.prefab`, `Komane_Sotai.prefab`, `Colors/Komane_2P.prefab`, `Colors/Komane_3P.prefab`, `Colors/Komane_4P.prefab` | 5 | 102 / 102 |
 | [Kirisame](https://booth.pm/ja/items/8596249) | `Kirisame.prefab`, `Kirisame_AnotherColor.prefab`, `Kirisame_Body.prefab`, `Kirisame_Body_AnotherColor.prefab` | 4 | 102 / 102 |
+| [Peko](https://studioselyn.booth.pm/items/9445433) | `Peko.prefab`, `Peko_Kisekae.prefab` | 2 | 102 / 102 |
 | [Sapphy V2](https://booth.pm/ja/items/3939858) | `SapphyParts Variant.prefab`, `SapphySotai Variant.prefab`, `OldPrefab/SapphyParts.prefab`, `OldPrefab/SapphySotai.prefab` | 4 | 102 / 102 |
 | [Repi](https://booth.pm/ja/items/9016663) | `Repi__Default.prefab`, `Repi__Default_kisekae.prefab`, `Repi_Another.prefab`, `Repi_Another_kisekae.prefab` | 4 | 102 / 102 |
 | [Nokua](https://rio3d.booth.pm/items/9121634)（legacy 専用 Adapter） | `Nokua.prefab`, `Nokua_petit.prefab` | 2 | legacy: 72/102 + 15/15 viseme |
 
-汎用 Profile の 33 Prefab で Patch と 102 キー検証を、Nokua の 2 Prefab で旧専用フローの検証を完了しています。ソーシャル/解剖学的に独立した形状が無いキーもあり、その場合は既存形状による低信頼度の近似マッピングになります（詳細は `Profiles/*.json` と各モデルの報告書を参照）。
+汎用 Profile の 35 Prefab で Patch と 102 キー検証を、Nokua の 2 Prefab で旧専用フローの検証を完了しています。ソーシャル/解剖学的に独立した形状が無いキーもあり、その場合は既存形状による低信頼度の近似マッピングになります（詳細は `Profiles/*.json` と各モデルの報告書を参照）。
 
 旧 **Nokua Native FT** の処理は `Editor/Characters/Nokua/` に分離した **Nokua 専用 Adapter** に組み込みました。Nokua の元 Prefab をドラッグすると Adapter は自動選択され（UI で手動選択する必要はありません）、928-shape 生成メッシュ・FX/メニュー・2 シーン更新を従来どおり実行します。汎用 Profile は使いません。参照用アーカイブは [legacy/NokuaNativeFT](legacy/NokuaNativeFT/README.md) にあります。
 
@@ -104,6 +105,7 @@ Adapter はドロップしたアバターから自動選択されます。Nokua 
   - [Sapphy V2](https://booth.pm/ja/items/3939858) — **仮想VoidCat** — BOOTH
   - [Repi](https://booth.pm/ja/items/9016663) — **治癒** — BOOTH
   - [Kirisame（キリサメ）](https://booth.pm/ja/items/8596249) — **Xelevia Industry** — BOOTH
+  - [Peko](https://studioselyn.booth.pm/items/9445433) — **StudioSelyn** — BOOTH
 
 ## 制限
 

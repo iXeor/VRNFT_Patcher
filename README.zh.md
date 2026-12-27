@@ -25,11 +25,12 @@ VRNFT_Patcher 是一个 Unity Editor 工具，为受支持的 VRChat 头像添�
 | [Yumeka](https://booth.pm/ja/items/8672657) | `Yumeka_v1.0.prefab` | 1 | 102 / 102 |
 | [Komane](https://booth.pm/ja/items/8503652) | `Komane.prefab`、`Komane_Sotai.prefab`、`Colors/Komane_2P.prefab`、`Colors/Komane_3P.prefab`、`Colors/Komane_4P.prefab` | 5 | 102 / 102 |
 | [Kirisame](https://booth.pm/ja/items/8596249) | `Kirisame.prefab`、`Kirisame_AnotherColor.prefab`、`Kirisame_Body.prefab`、`Kirisame_Body_AnotherColor.prefab` | 4 | 102 / 102 |
+| [Peko](https://studioselyn.booth.pm/items/9445433) | `Peko.prefab`、`Peko_Kisekae.prefab` | 2 | 102 / 102 |
 | [Sapphy V2](https://booth.pm/ja/items/3939858) | `SapphyParts Variant.prefab`、`SapphySotai Variant.prefab`、`OldPrefab/SapphyParts.prefab`、`OldPrefab/SapphySotai.prefab` | 4 | 102 / 102 |
 | [Repi](https://booth.pm/ja/items/9016663) | `Repi__Default.prefab`、`Repi__Default_kisekae.prefab`、`Repi_Another.prefab`、`Repi_Another_kisekae.prefab` | 4 | 102 / 102 |
 | [Nokua](https://rio3d.booth.pm/items/9121634)（legacy 专用 Adapter） | `Nokua.prefab`, `Nokua_petit.prefab` | 2 | legacy: 72/102 + 15/15 viseme |
 
-通用 Profile 的 33 个 Prefab 已完成 Patch 与 102 键校验；Nokua 的 2 个 Prefab 完成旧专用流程校验。部分源模型没有独立解剖形态的键使用现有形状做低置信度近似（详见 `Profiles/*.json` 与各模型报告）。
+通用 Profile 的 35 个 Prefab 已完成 Patch 与 102 键校验；Nokua 的 2 个 Prefab 完成旧专用流程校验。部分源模型没有独立解剖形态的键使用现有形状做低置信度近似（详见 `Profiles/*.json` 与各模型报告）。
 
 旧 **Nokua Native FT** 的逻辑已作为独立的 **Nokua 专用 Adapter** 集成在 `Editor/Characters/Nokua/`。拖入 Nokua 原始 Prefab 时 Adapter 会自动选择（无需在 UI 中手动切换），沿用原有的 928-shape 生成网格、FX/菜单与两个场景更新流程（不使用通用 Profile）。旧安装器存档在 [legacy/NokuaNativeFT](legacy/NokuaNativeFT/README.md)。
 
@@ -104,6 +105,7 @@ Adapter 会根据拖入的头像自动选择，无需手动切换。拖入原始
   - [Sapphy V2](https://booth.pm/ja/items/3939858) — **仮想VoidCat** — BOOTH
   - [Repi](https://booth.pm/ja/items/9016663) — **治癒** — BOOTH
   - [Kirisame（キリサメ）](https://booth.pm/ja/items/8596249) — **Xelevia Industry** — BOOTH
+  - [Peko](https://studioselyn.booth.pm/items/9445433) — **StudioSelyn** — BOOTH
 
 ## 已知限制
 

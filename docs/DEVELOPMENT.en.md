@@ -119,6 +119,7 @@ The Combine button on each row edits a weighted `shapeA*0.6+shapeB*0.4` expressi
 | [Yumeka](https://booth.pm/ja/items/8672657) | 1 | 102 / 102 | — |
 | [Komane](https://booth.pm/ja/items/8503652) | 5 | 102 / 102 | — |
 | Kirisame | 4 | 102 / 102 | — |
+| Peko | 2 | 102 / 102 | — |
 | [Sapphy V2](https://booth.pm/ja/items/3939858) | 4 | 102 / 102 | — |
 | [Repi](https://booth.pm/ja/items/9016663) | 4 | 102 / 102 | — |
 | [Nokua](https://rio3d.booth.pm/items/9121634) (legacy dedicated adapter) | 2 | legacy 72/102 + 15/15 visemes | — |
